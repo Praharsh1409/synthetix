@@ -24,6 +24,12 @@ The app does not ask for an API key, load provider credentials from `.env`, or f
 
 Existing planning, editable-brief approval, behavior-test approval and bounded repair logic remain in the source for the future backend. Automatic repairs retain a maximum of three attempts and rerun the same checks. Unavailable AI actions do not fabricate results or mark a project as generated.
 
+## Try a reproducible example
+
+Start with the [fail, edit, pass, export counter walkthrough](DEMO.md). It includes a deliberately incorrect counter, explicit browser checks, a manual source correction and instructions to inspect the passing report and download HTML. No AI service is needed. The goal is evidence you can reproduce, not an automatic repair demonstration.
+
+For project changes and development, see [contributing](CONTRIBUTING.md) and the [changelog](CHANGELOG.md).
+
 ## Check an interaction
 
 After importing a page on **Test and repair**, choose **Find errors**. Open **Write and approve your own browser checks**, edit the JSON, review the listed steps, select **I approve these browser checks**, then choose **Run approved checks**. For example, a counter with a button labelled Add and an output with ID `value` can use:
@@ -35,7 +41,7 @@ After importing a page on **Test and repair**, choose **Find errors**. Open **Wr
 ]
 ```
 
-This example is not a test for every website. Match selectors, actions and expected outcomes to your page. Changing the source requires another inspection; changing checks requires fresh approval. An empty list checks runtime errors only. Passing selected checks does not establish all behavior, visual quality, accessibility or every device.
+This example is not a test for every website. Match selectors, actions and expected outcomes to your page. The check review displays the action, active locator and expected text/value; an optional description is only a note. Changing the source requires another inspection; changing checks requires fresh approval. An empty list checks runtime errors only. Passing selected checks does not establish all behavior, visual quality, accessibility or every device.
 
 ## Use online
 
@@ -55,6 +61,8 @@ py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m playwright install chromium
 .\.venv\Scripts\python.exe -m streamlit run app.py
 ```
+
+If the Windows Python launcher (`py -3.12`) is unavailable or does not detect an installed interpreter, run `python --version` first. If it reports Python 3.12, use `python -m venv .venv` in place of the `py` command. Otherwise install Python 3.12 or invoke its installed `python.exe` by its actual path (for example, `& "C:\path\to\Python312\python.exe" -m venv .venv`). Then continue with the remaining commands. Do not copy another project's virtual environment.
 
 Open **http://127.0.0.1:8501/** after the server starts. No `.env` or API credentials are needed. The default listener is restricted to this computer. Saved local work is stored in `artifacts/`, which is excluded from the repository.
 
