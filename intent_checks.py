@@ -33,10 +33,25 @@ def validate_checks(checks):
 
 
 def describe_check(check):
-    target = check.get('selector') or check.get('name')
+    """Describe the exact operation to approve; a user note never overrides it."""
     action = check['action'].replace('_', ' ')
-    expected = check.get('text', check.get('value'))
-    return check.get('description') or f'{action}: {target}' + (f' → {expected}' if expected is not None else '')
+    by = check['by']
+    if by == 'role':
+        target = f"role={check['role']!r}, name={check['name']!r}"
+    elif by == 'css':
+        target = f"css selector={check['selector']!r}"
+    else:
+        target = f"{by}={check['name']!r}"
+    summary = f"{action}: {target}"
+    if check['action'] == 'expect_text':
+        summary += f"; expected text={check['text']!r}"
+    elif check['action'] in ('fill', 'expect_value'):
+        value_label = 'value' if check['action'] == 'fill' else 'expected value'
+        summary += f"; {value_label}={check['value']!r}"
+    # Optional prose is a literal annotation, not an executable description.
+    if check.get('description', '').strip():
+        summary += f"; note={check['description']!r}"
+    return summary
 
 
 def check_intent(document, checks):
